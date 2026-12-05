@@ -140,7 +140,7 @@ export function LandingScreen() {
               style={[styles.h1, tablet && styles.h1Tablet, phone && styles.h1Phone, DISPLAY]}
               {...webClass('vt-h1')}
             >
-              The call ends. The record stays.
+              {`The call ends.\nThe record stays.`}
             </Text>
           </View>
           <Text style={[styles.lede, phone && styles.ledePhone]} {...webClass('vt-lede')}>
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
     lineHeight: 56,
     flex: 1,
     minWidth: 0,
-    maxWidth: 420,
+    maxWidth: 520,
   },
   h1Tablet: { fontSize: 40, lineHeight: 44, letterSpacing: -1.1 },
   h1Phone: { fontSize: 32, lineHeight: 36, letterSpacing: -0.9 },
