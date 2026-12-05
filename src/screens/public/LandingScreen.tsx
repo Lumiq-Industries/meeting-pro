@@ -6,7 +6,6 @@ import { LandingReveal } from '../../components/site/LandingReveal';
 import {
   HeroVoiceMark,
   IconActions,
-  IconClock,
   IconEmail,
   IconHandset,
   IconMinutes,
@@ -29,18 +28,16 @@ import { webClass, webOnlyStyle } from '../../utils/webStyles';
 import { useSiteViewport } from '../../hooks/useSiteViewport';
 
 /**
- * Design direction
- * Purpose: sell TEST MODE workspace — operators who close on WhatsApp Business voice.
- * Audience: SA desks + one investor.
- * Tone: cinematic editorial, dark. Photos dropped: they stretched on mobile.
- * Signature: original SVG scenes in locked aspect boxes.
+ * Launch landing — sales page, not a template essay.
+ * Purpose: operators who close on WhatsApp Business voice.
+ * Tone: night desk, paper after the call. Grid: 12 / 8 / 4.
  * Viewports: 390×844, 768×1024, 1440×900.
  */
 
 const palette = COLORS.dark;
 
 const DISPLAY = webOnlyStyle({
-  fontFamily: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
+  fontFamily: 'var(--vt-display)',
 });
 
 const LIQUID = webOnlyStyle({
@@ -50,85 +47,45 @@ const LIQUID = webOnlyStyle({
   boxShadow: GLASS.shadow.card.web,
 });
 
-const BEATS = [
+const STEPS = [
   {
-    n: '01',
     title: 'They call',
-    body: 'The client dials the WhatsApp Business number they already save.',
+    body: 'The number they already save. WhatsApp Business voice — no new app for them.',
     Icon: IconHandset,
-    tint: '#7DD3FC',
   },
   {
-    n: '02',
     title: 'You answer',
-    body: 'Pick up in the Meeting Pro browser workspace. No extra app for them.',
-    Icon: IconClock,
-    tint: '#FAFAFA',
-  },
-  {
-    n: '03',
-    title: 'The line is written',
-    body: 'After hang-up, WhatsApp transcribes. Meeting Pro keeps the record.',
-    Icon: IconTranscript,
-    tint: '#FAFAFA',
-  },
-  {
-    n: '04',
-    title: 'You send the pack',
-    body: 'Decisions, actions, and the email — same afternoon, same thread.',
-    Icon: IconEmail,
-    tint: '#60A5FA',
-  },
-];
-
-const PRODUCTS = [
-  {
-    title: 'Transcript',
-    body: 'Every turn, timed. If it was said, it is here.',
-    Icon: IconTranscript,
-  },
-  {
-    title: 'Minutes',
-    body: 'Decisions on one page — not a blank notepad.',
+    body: 'Pick up in the Meeting Pro browser workspace. Stay on the line you already run.',
     Icon: IconMinutes,
   },
   {
-    title: 'Actions',
-    body: 'Owners and due times you can actually chase.',
-    Icon: IconActions,
+    title: 'It is written',
+    body: 'Hang up. WhatsApp transcribes. Meeting Pro keeps the record.',
+    Icon: IconTranscript,
   },
   {
-    title: 'Email pack',
-    body: 'Forward to the bank, landlord, or client.',
+    title: 'You send the pack',
+    body: 'Decisions, owners, due times, and the email — same afternoon.',
     Icon: IconEmail,
   },
 ];
 
-function SectionLabel({ children }: { children: string }) {
-  return <Text style={styles.kicker}>{children}</Text>;
-}
+const SPECS = [
+  { title: 'Transcript', body: 'Every turn, timed. If it was said, it is here.', Icon: IconTranscript },
+  { title: 'Minutes', body: 'Decisions on one page — not a blank notepad.', Icon: IconMinutes },
+  { title: 'Actions', body: 'Owners and due times you can actually chase.', Icon: IconActions },
+  { title: 'Email pack', body: 'Forward to the bank, landlord, or client.', Icon: IconEmail },
+];
 
-function IconWell({ children, tint }: { children: ReactNode; tint?: string }) {
-  return (
-    <View
-      style={[
-        styles.iconWell,
-        tint === '#7DD3FC' && styles.iconWellSignal,
-        webOnlyStyle({
-          background:
-            tint === '#7DD3FC' ? 'rgba(56, 189, 248, 0.12)' : 'rgba(255,255,255,0.06)',
-        }),
-      ]}
-    >
-      {children}
-    </View>
-  );
+function IconWell({ children }: { children: ReactNode }) {
+  return <View style={styles.iconWell}>{children}</View>;
 }
 
 export function LandingScreen() {
   const { phone, tablet, desktop } = useSiteViewport();
   const { isSignedIn } = useAuth();
   const cta = isSignedIn ? 'Open test workspace' : 'Sign in · TEST MODE';
+  const markPx = phone ? 28 : tablet ? 34 : 38;
 
   useDocumentTitle(
     `${PRODUCT.name} — WhatsApp Business call minutes | ${COMPANY.name}`,
@@ -166,38 +123,41 @@ export function LandingScreen() {
 
   return (
     <SiteChrome active="home">
-      <View {...webClass('vt-split')} style={[styles.hero, desktop && styles.split, phone && styles.heroPhone]}>
-        <View style={styles.heroCopy}>
-          <SectionLabel>{`${COMPANY.name}  ·  ${PRODUCT.name}  ·  TEST MODE`}</SectionLabel>
-          <View style={[styles.heroTitleRow, phone && styles.heroTitleRowPhone]}>
-            <View style={[styles.heroMark, phone && styles.heroMarkPhone]}>
-              <HeroVoiceMark size={phone ? 36 : tablet ? 44 : 52} />
+      <View {...webClass('vt-hero-grid')} style={[styles.hero, phone && styles.heroPhone]}>
+        <View {...webClass('vt-hero-copy')} style={styles.heroCopy}>
+          <View {...webClass('vt-hero-lockup')} style={styles.heroLockup}>
+            <View
+              {...webClass('vt-hero-mark')}
+              style={styles.heroMark}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              <HeroVoiceMark size={markPx} />
             </View>
-            <View style={styles.heroHeadline}>
-              <Text
-                accessibilityRole="header"
-                {...({ accessibilityLevel: 1 } as object)}
-                style={[styles.h1, tablet && styles.h1Tablet, phone && styles.h1Phone, DISPLAY]}
-                {...webClass('vt-h1')}
-              >
-                Every WhatsApp Business call, written down.
-              </Text>
-            </View>
+            <Text
+              accessibilityRole="header"
+              {...({ accessibilityLevel: 1 } as object)}
+              style={[styles.h1, tablet && styles.h1Tablet, phone && styles.h1Phone, DISPLAY]}
+              {...webClass('vt-h1')}
+            >
+              The call ends. The record stays.
+            </Text>
           </View>
           <Text style={[styles.lede, phone && styles.ledePhone]} {...webClass('vt-lede')}>
-            {PRODUCT.name} sits on the number they already call. When the line goes dead you still
-            have the transcript, the decisions, and the action list — so the work leaves the phone.
+            {PRODUCT.name} by {COMPANY.name} sits on the WhatsApp Business number they already
+            save. When the line goes dead you still have the transcript, the decisions, and a pack
+            you can send the same afternoon.
           </Text>
           <View style={styles.ctaRow}>
             <SiteCta label={cta} />
           </View>
           <Text style={styles.fine}>
-            R{LEGAL.priceZar}/month after {LEGAL.freeCalls} free transcribed calls. This site is TEST
-            MODE until the WhatsApp account is live.
+            R{LEGAL.priceZar}/month after {LEGAL.freeCalls} free transcribed calls. TEST MODE until
+            the WhatsApp account is live.
           </Text>
         </View>
 
-        <View style={styles.heroVisual}>
+        <View {...webClass('vt-hero-visual')} style={styles.heroVisual}>
           <FittedScene
             ratio={5 / 4}
             render={(w, h) => (
@@ -229,300 +189,264 @@ export function LandingScreen() {
         </View>
       </LandingReveal>
 
-      <LandingReveal>
-        <View {...webClass('vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
-          <SectionLabel>How it works</SectionLabel>
-          <Text
-            accessibilityRole="header"
-            {...({ accessibilityLevel: 2 } as object)}
-            style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
-            {...webClass('vt-h2')}
-          >
-            Four beats. Same afternoon.
-          </Text>
-          <View {...webClass('vt-split')} style={[styles.howWrap, desktop && styles.split]}>
-            <View style={styles.sceneHold}>
-              <FittedScene
-                ratio={16 / 9}
-                render={(w, h) => (
-                  <SceneCallToMinutes
-                    width={w}
-                    height={h}
-                    label="Original illustration: handset and conversation bubble becoming a minutes sheet. Not a WhatsApp trademark logo."
-                  />
-                )}
-              />
-            </View>
-            <View style={styles.beatCol}>
-              {BEATS.map((b) => (
-                <View key={b.n} style={styles.beatRow}>
-                  <IconWell tint={b.tint}>
-                    <b.Icon size={22} color={b.tint} label={b.title} />
-                  </IconWell>
-                  <View style={styles.beatCopy}>
-                    <Text style={styles.beatN}>{b.n}</Text>
-                    <Text style={styles.whyTitle}>{b.title}</Text>
-                    <Text style={styles.body}>{b.body}</Text>
+      <View {...webClass('vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
+        <Text
+          accessibilityRole="header"
+          {...({ accessibilityLevel: 2 } as object)}
+          style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
+          {...webClass('vt-h2')}
+        >
+          Four beats. Same afternoon.
+        </Text>
+        <Text style={styles.bodyWide}>
+          The client never leaves WhatsApp Business. You leave with a record.
+        </Text>
+        <View {...webClass('vt-how-grid')} style={styles.howGrid}>
+          <View {...webClass('vt-how-scene')} style={styles.sceneHold}>
+            <FittedScene
+              ratio={16 / 9}
+              render={(w, h) => (
+                <SceneCallToMinutes
+                  width={w}
+                  height={h}
+                  label="Original illustration: handset and conversation bubble becoming a minutes sheet. Not a WhatsApp trademark logo."
+                />
+              )}
+            />
+          </View>
+          <View {...webClass('vt-how-steps')} style={styles.beatGrid}>
+            {STEPS.map((s) => (
+              <View key={s.title} {...webClass('vt-step')} style={styles.step}>
+                <IconWell>
+                  <s.Icon size={20} color="#F4EFE6" label={s.title} />
+                </IconWell>
+                <Text style={styles.whyTitle}>{s.title}</Text>
+                <Text style={styles.body}>{s.body}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      </View>
+
+      <View {...webClass('vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
+        <Text
+          accessibilityRole="header"
+          {...({ accessibilityLevel: 2 } as object)}
+          style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
+          {...webClass('vt-h2')}
+        >
+          A workspace on the number they already save.
+        </Text>
+        <View {...webClass('vt-product-grid')} style={styles.productGrid}>
+          <View style={styles.sceneHold}>
+            <FittedScene
+              ratio={3 / 2}
+              render={(w, h) => (
+                <SceneWorkspace
+                  width={w}
+                  height={h}
+                  label="Original illustration of the Meeting Pro workspace: transcript, minutes, and a draft email."
+                />
+              )}
+            />
+          </View>
+          <View style={styles.productCopy}>
+            <Text style={styles.bodyWide}>
+              {PRODUCT.name} is minutes for WhatsApp Business calling — not another meeting bot.
+              Answer in the browser, keep the conversation, send a pack the client can forward.
+            </Text>
+            <View {...webClass('vt-spec-list')} style={styles.specList}>
+              {SPECS.map((p) => (
+                <View key={p.title} style={styles.specRow}>
+                  <p.Icon size={18} color="#F4EFE6" label="" />
+                  <View style={styles.specCopy}>
+                    <Text style={styles.helpTitle}>{p.title}</Text>
+                    <Text style={styles.body}>{p.body}</Text>
                   </View>
                 </View>
               ))}
             </View>
           </View>
         </View>
-      </LandingReveal>
+      </View>
 
-      <LandingReveal>
-        <View {...webClass('vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
-          <SectionLabel>The product</SectionLabel>
-          <Text
-            accessibilityRole="header"
-            {...({ accessibilityLevel: 2 } as object)}
-            style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
-            {...webClass('vt-h2')}
-          >
-            A workspace on the number they already save.
-          </Text>
-          <View {...webClass('vt-split')} style={[styles.productSplit, desktop && styles.split]}>
-            <View style={styles.sceneHold}>
-              <FittedScene
-                ratio={3 / 2}
-                render={(w, h) => (
-                  <SceneWorkspace
-                    width={w}
-                    height={h}
-                    label="Original illustration of the Meeting Pro workspace: transcript, minutes, and a draft email."
-                  />
-                )}
-              />
-            </View>
-            <View style={styles.productCopy}>
-              <Text style={styles.bodyWide}>
-                {PRODUCT.name} is minutes for WhatsApp Business calling — not another meeting bot.
-                Answer in the browser, keep the conversation, send a pack the client can forward. Built
-                by {COMPANY.name}.
-              </Text>
-              <View style={styles.productGrid}>
-                {PRODUCTS.map((p) => (
-                  <View
-                    key={p.title}
-                    style={[styles.productTile, phone && styles.productTilePhone, LIQUID]}
-                    {...webClass('vt-tile')}
-                  >
-                    <IconWell>
-                      <p.Icon size={20} label={p.title} />
-                    </IconWell>
-                    <Text style={styles.helpTitle}>{p.title}</Text>
-                    <Text style={styles.body}>{p.body}</Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-          </View>
-        </View>
-      </LandingReveal>
-
-      <LandingReveal>
-        <View {...webClass('vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
-          <SectionLabel>Who it is for</SectionLabel>
-          <Text
-            accessibilityRole="header"
-            {...({ accessibilityLevel: 2 } as object)}
-            style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
-            {...webClass('vt-h2')}
-          >
-            Teams whose real CRM is a chat list.
-          </Text>
-          <View {...webClass('vt-who-cards')} style={[styles.whoCards, tablet && styles.whoCardsTablet]}>
-            <View style={[styles.whoCard, LIQUID]}>
-              <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Property desks</Text>
-              <Text style={styles.body}>Handovers, deposits, occupation dates that cannot live in someone’s head.</Text>
-            </View>
-            <View style={[styles.whoCard, LIQUID]}>
-              <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Agencies</Text>
-              <Text style={styles.body}>Voice briefings that still need a pack the client can forward.</Text>
-            </View>
-            <View style={[styles.whoCard, LIQUID]}>
-              <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Owner-operators</Text>
-              <Text style={styles.body}>You cannot sit in every call. You still have to own what was agreed.</Text>
-            </View>
-          </View>
-        </View>
-      </LandingReveal>
-
-      <LandingReveal>
-        <View
-          {...webClass('vt-split vt-section')}
-          style={[styles.section, desktop && styles.split, phone && styles.sectionPhone]}
+      <View {...webClass('vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
+        <Text
+          accessibilityRole="header"
+          {...({ accessibilityLevel: 2 } as object)}
+          style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
+          {...webClass('vt-h2')}
         >
-          <View style={styles.heroCopy}>
-            <SectionLabel>What leaves the desk</SectionLabel>
+          For desks whose CRM is a chat list.
+        </Text>
+        <View {...webClass('vt-who-grid')} style={styles.whoGrid}>
+          <View style={styles.whoCol}>
+            <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Property</Text>
+            <Text style={styles.body}>
+              Handovers, deposits, occupation dates that cannot live in someone’s head.
+            </Text>
+          </View>
+          <View style={styles.whoCol}>
+            <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Agencies</Text>
+            <Text style={styles.body}>Voice briefings that still need a pack the client can forward.</Text>
+          </View>
+          <View style={styles.whoCol}>
+            <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Owners</Text>
+            <Text style={styles.body}>You cannot sit in every call. You still have to own what was agreed.</Text>
+          </View>
+        </View>
+      </View>
+
+      <View {...webClass('vt-pack-grid vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
+        <View style={styles.heroCopy}>
+          <Text
+            accessibilityRole="header"
+            {...({ accessibilityLevel: 2 } as object)}
+            style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
+            {...webClass('vt-h2')}
+          >
+            The pack, not the chat dump.
+          </Text>
+          <Text style={styles.bodyWide}>
+            Transcript, minutes, actions, email — one afternoon. The call can stay on WhatsApp
+            Business. The record should not.
+          </Text>
+        </View>
+        <View style={styles.sceneHold}>
+          <FittedScene
+            ratio={12 / 7}
+            render={(w, h) => (
+              <SceneEmailPack
+                width={w}
+                height={h}
+                label="Original illustration of a minutes sheet becoming an email pack"
+              />
+            )}
+          />
+        </View>
+      </View>
+
+      <View style={styles.exampleSection}>
+        <Text style={styles.exampleLead}>One sample from TEST MODE — not the product.</Text>
+        <View style={[styles.example, LIQUID]} accessibilityLabel="Small Sandton test-call snippet">
+          <View style={styles.exampleHead}>
+            <IconHandset size={20} color="#F4EFE6" label="Test call" />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.exampleKicker}>Khaya · unit 12B Sandton</Text>
+              <Text style={styles.exampleTitle}>Handover call, 12 minutes</Text>
+            </View>
+          </View>
+          <Text style={styles.snip}>
+            <Text style={styles.snipWho}>Lesedi</Text>
+            {'  '}Friday at eleven. I’ll WhatsApp you from downstairs.
+          </Text>
+          <Text style={styles.snipMore}>CoC Thursday 09:00 · keys Friday 11:00</Text>
+          <SiteCta label="Open the full call in the test workspace" invert />
+        </View>
+      </View>
+
+      <View {...webClass('vt-price-grid')} style={[styles.price, phone && styles.pricePhone]}>
+        <View style={styles.heroCopy}>
+          <View style={styles.priceFigureRow}>
             <Text
               accessibilityRole="header"
               {...({ accessibilityLevel: 2 } as object)}
-              style={[styles.h2, phone && styles.h2Phone, DISPLAY]}
-            {...webClass('vt-h2')}
+              style={[styles.priceFigure, phone && styles.priceFigurePhone, DISPLAY]}
+              {...webClass('vt-price-figure')}
             >
-              The pack, not the chat dump.
+              R{LEGAL.priceZar}
             </Text>
-            <Text style={styles.bodyWide}>
-              Transcript, minutes, actions, email — one afternoon. The call can stay on WhatsApp
-              Business. The record should not.
-            </Text>
+            <Text style={styles.priceUnit}>/ month</Text>
           </View>
-          <View style={styles.sceneHold}>
-            <FittedScene
-              ratio={12 / 7}
-              render={(w, h) => (
-                <SceneEmailPack
-                  width={w}
-                  height={h}
-                  label="Original illustration of a minutes sheet becoming an email pack"
-                />
-              )}
-            />
-          </View>
+          <Text style={styles.bodyWide}>
+            {LEGAL.freeCalls} transcribed calls free, then R{LEGAL.priceZar} for up to{' '}
+            {LEGAL.paidCallCap} calls or {LEGAL.paidMinuteCap} minutes. Paystack, ZAR.
+          </Text>
         </View>
-      </LandingReveal>
-
-      <LandingReveal>
-        <View style={styles.exampleSection}>
-          <SectionLabel>Example · TEST MODE</SectionLabel>
-          <View style={[styles.example, LIQUID]} accessibilityLabel="Small Sandton test-call snippet">
-            <View style={styles.exampleHead}>
-              <IconHandset size={20} color="#7DD3FC" label="Test call" />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.exampleKicker}>Khaya · unit 12B Sandton · one sample</Text>
-                <Text style={styles.exampleTitle}>Handover call, 12 minutes</Text>
-              </View>
-            </View>
-            <Text style={styles.snip}>
-              <Text style={styles.snipWho}>Lesedi</Text>
-              {'  '}Friday at eleven. I’ll WhatsApp you from downstairs.
-            </Text>
-            <Text style={styles.snipMore}>CoC Thursday 09:00 · keys Friday 11:00</Text>
-            <SiteCta label="Open the full call in the test workspace" invert />
-          </View>
+        <View style={styles.priceCta}>
+          <SiteCta label={cta} />
+          <Text style={styles.fine}>Everything on this site is TEST MODE.</Text>
         </View>
-      </LandingReveal>
-
-      <LandingReveal>
-        <View {...webClass('vt-split')} style={[styles.price, desktop && styles.split, phone && styles.pricePhone]}>
-          <View style={styles.heroCopy}>
-            <SectionLabel>Price</SectionLabel>
-            <View style={styles.priceFigureRow}>
-              <Text
-                accessibilityRole="header"
-                {...({ accessibilityLevel: 2 } as object)}
-                style={[styles.priceFigure, phone && styles.priceFigurePhone, DISPLAY]}
-                {...webClass('vt-price-figure')}
-              >
-                R{LEGAL.priceZar}
-              </Text>
-              <Text style={styles.priceUnit}>/ month</Text>
-            </View>
-            <Text style={styles.bodyWide}>
-              {LEGAL.freeCalls} transcribed calls free, then R{LEGAL.priceZar} for up to{' '}
-              {LEGAL.paidCallCap} calls or {LEGAL.paidMinuteCap} minutes. Paystack, ZAR.
-            </Text>
-          </View>
-          <View style={styles.priceCta}>
-            <SiteCta label={cta} />
-            <Text style={styles.fine}>Everything on this site is TEST MODE.</Text>
-          </View>
-        </View>
-      </LandingReveal>
+      </View>
     </SiteChrome>
   );
 }
 
 const styles = StyleSheet.create({
   hero: {
-    gap: 28,
-    paddingTop: 8,
-    paddingBottom: 32,
+    gap: 32,
+    paddingTop: 12,
+    paddingBottom: 40,
   },
   heroPhone: {
     gap: 20,
+    paddingTop: 4,
     paddingBottom: 16,
   },
-  split: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 36,
-  },
-  heroCopy: { flex: 1.05, gap: 14, minWidth: 0 },
-  heroTitleRow: {
+  heroCopy: { flex: 1, gap: 16, minWidth: 0 },
+  heroLockup: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 16,
+    gap: 12,
     minWidth: 0,
   },
-  heroTitleRowPhone: { gap: 12 },
-  heroMark: { marginTop: 6, flexShrink: 0 },
-  heroMarkPhone: { marginTop: 4 },
-  heroHeadline: { flex: 1, minWidth: 0 },
+  heroMark: {
+    marginTop: 6,
+    flexShrink: 0,
+  },
   heroVisual: {
-    flex: 1.05,
+    flex: 1,
     minWidth: 0,
     position: 'relative',
-  },
-  kicker: {
-    color: 'rgba(245,245,245,0.55)',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 2,
-    textTransform: 'uppercase',
   },
   h1: {
     color: palette.text,
     fontSize: 52,
     fontWeight: '500',
-    letterSpacing: -1.5,
-    lineHeight: 58,
+    letterSpacing: -1.6,
+    lineHeight: 56,
+    flex: 1,
+    minWidth: 0,
   },
-  h1Tablet: { fontSize: 40, lineHeight: 46, letterSpacing: -1 },
-  h1Phone: { fontSize: 30, lineHeight: 36, letterSpacing: -0.8 },
+  h1Tablet: { fontSize: 40, lineHeight: 44, letterSpacing: -1.1 },
+  h1Phone: { fontSize: 32, lineHeight: 36, letterSpacing: -0.9 },
   h2: {
     color: palette.text,
     fontSize: 32,
     fontWeight: '500',
     letterSpacing: -0.7,
     lineHeight: 38,
-    maxWidth: 720,
-    marginTop: 10,
+    maxWidth: 640,
     marginBottom: 8,
   },
   h2Phone: { fontSize: 24, lineHeight: 30, letterSpacing: -0.4 },
   lede: {
-    color: 'rgba(245,245,245,0.72)',
+    color: 'rgba(244,239,230,0.78)',
     fontSize: 18,
     lineHeight: 28,
-    maxWidth: 520,
+    maxWidth: 460,
     fontWeight: '400',
   },
-  ledePhone: { fontSize: 16, lineHeight: 24 },
-  body: { color: palette.textSecondary, fontSize: 16, lineHeight: 26 },
+  ledePhone: { fontSize: 16, lineHeight: 25 },
+  body: { color: palette.textSecondary, fontSize: 15, lineHeight: 24 },
   bodyWide: {
     color: palette.textSecondary,
     fontSize: 17,
     lineHeight: 27,
-    maxWidth: 560,
-    marginBottom: 12,
+    maxWidth: 540,
+    marginBottom: 16,
   },
   ctaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 4 },
   fine: { color: palette.textMuted, fontSize: FONT.sm, lineHeight: 20, maxWidth: 420 },
   iconWell: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
+    width: 36,
+    height: 36,
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
+    borderColor: 'rgba(244,239,230,0.14)',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.05)',
-  },
-  iconWellSignal: {
-    borderColor: 'rgba(125, 211, 252, 0.4)',
+    backgroundColor: 'rgba(244,239,230,0.05)',
   },
   stage: {
     position: 'absolute',
@@ -544,13 +468,12 @@ const styles = StyleSheet.create({
   },
   stageTop: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' },
   stageLive: {
-    color: '#86EFAC',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 2,
-    textTransform: 'uppercase',
+    color: '#B8E0C4',
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.4,
   },
-  stageMeta: { color: palette.textMuted, fontSize: 11, letterSpacing: 1.2, textTransform: 'uppercase' },
+  stageMeta: { color: palette.textMuted, fontSize: 12, letterSpacing: 0.2 },
   stageTitle: {
     color: palette.text,
     fontSize: 20,
@@ -567,88 +490,69 @@ const styles = StyleSheet.create({
   stageRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   stageItem: { color: palette.textSecondary, fontSize: 14, lineHeight: 20, flex: 1 },
   statementBlock: {
-    paddingVertical: 56,
+    paddingVertical: 64,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: 'rgba(244,239,230,0.12)',
   },
-  statementBlockPhone: { paddingVertical: 32 },
+  statementBlockPhone: { paddingVertical: 36 },
   statement: {
     color: palette.text,
     fontSize: 36,
     lineHeight: 44,
     letterSpacing: -0.7,
     fontWeight: '500',
-    maxWidth: 880,
+    maxWidth: 820,
   },
   statementTablet: { fontSize: 28, lineHeight: 36 },
   statementPhone: { fontSize: 22, lineHeight: 28, letterSpacing: -0.3 },
   section: {
-    paddingTop: 72,
+    paddingTop: 80,
     paddingBottom: 8,
     gap: 8,
   },
-  sectionPhone: { paddingTop: 40 },
-  howWrap: { gap: 24, marginTop: 12 },
-  sceneHold: { flex: 1.1, minWidth: 0 },
-  beatCol: { flex: 1, gap: 16, minWidth: 0 },
-  beatRow: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
-  beatCopy: { flex: 1, gap: 4, minWidth: 0 },
-  beatN: {
-    color: 'rgba(245,245,245,0.4)',
-    fontSize: 11,
-    letterSpacing: 1.8,
-    fontWeight: '700',
+  sectionPhone: { paddingTop: 48 },
+  howGrid: { gap: 28, marginTop: 8 },
+  sceneHold: { minWidth: 0 },
+  beatGrid: { gap: 20, minWidth: 0 },
+  step: { gap: 8, minWidth: 0 },
+  whyTitle: { color: palette.text, fontSize: 17, fontWeight: '600', lineHeight: 22, letterSpacing: -0.2 },
+  productGrid: { gap: 28, marginTop: 8 },
+  productCopy: { gap: 8, minWidth: 0 },
+  specList: { gap: 0 },
+  specRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    paddingVertical: 14,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(244,239,230,0.12)',
   },
-  whyTitle: { color: palette.text, fontSize: 18, fontWeight: '600', lineHeight: 24, letterSpacing: -0.2 },
-  productSplit: { gap: 24, marginTop: 8 },
-  productCopy: { flex: 1, gap: 12, minWidth: 0 },
-  productGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  productTile: {
-    width: '47%',
-    minWidth: 140,
-    flexGrow: 1,
-    gap: 8,
-    padding: 16,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: GLASS.border.rim,
-  },
-  productTilePhone: {
-    width: '100%',
-    minWidth: 0,
-  },
+  specCopy: { flex: 1, gap: 4, minWidth: 0 },
   helpTitle: { color: palette.text, fontSize: 16, fontWeight: '600' },
-  whoCards: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 8 },
-  whoCardsTablet: { flexDirection: 'column' },
-  whoCard: {
-    flexGrow: 1,
-    minWidth: 200,
-    flexBasis: 240,
-    gap: 8,
-    padding: 18,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: GLASS.border.rim,
+  whoGrid: { gap: 24, marginTop: 16 },
+  whoCol: { gap: 8, minWidth: 0, flex: 1 },
+  forTitle: { color: palette.text, fontSize: 26, fontWeight: '500', letterSpacing: -0.5, lineHeight: 30 },
+  forTitlePhone: { fontSize: 22, lineHeight: 26 },
+  exampleSection: { paddingTop: 64, maxWidth: 480, width: '100%' },
+  exampleLead: {
+    color: palette.textMuted,
+    fontSize: 13,
+    lineHeight: 18,
+    marginBottom: 12,
   },
-  forTitle: { color: palette.text, fontSize: 24, fontWeight: '500', letterSpacing: -0.5, lineHeight: 28 },
-  forTitlePhone: { fontSize: 20, lineHeight: 24 },
-  exampleSection: { paddingTop: 56, maxWidth: 520, width: '100%' },
   example: {
     gap: 10,
     padding: 20,
-    marginTop: 12,
     borderWidth: 1,
     borderColor: GLASS.border.rim,
-    borderRadius: 22,
+    borderRadius: 20,
   },
   exampleHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   exampleKicker: {
     color: palette.textMuted,
-    fontSize: 11,
-    letterSpacing: 1.4,
-    textTransform: 'uppercase',
-    fontWeight: '700',
+    fontSize: 13,
+    letterSpacing: 0.2,
   },
   exampleTitle: { color: palette.text, fontSize: 18, fontWeight: '600', letterSpacing: -0.3 },
   snip: { color: palette.textSecondary, fontSize: 15, lineHeight: 24 },
@@ -656,10 +560,10 @@ const styles = StyleSheet.create({
   snipMore: { color: palette.textMuted, fontSize: FONT.sm, marginVertical: 4 },
   price: {
     gap: 28,
-    paddingTop: 72,
+    paddingTop: 80,
     paddingBottom: 24,
   },
-  pricePhone: { paddingTop: 40, gap: 16 },
+  pricePhone: { paddingTop: 48, gap: 16 },
   priceFigureRow: { flexDirection: 'row', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' },
   priceFigure: {
     color: palette.text,

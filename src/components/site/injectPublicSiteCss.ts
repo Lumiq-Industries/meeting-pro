@@ -23,6 +23,16 @@ const PUBLIC_CSS = `
     :root {
       --vt-display: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --vt-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --vt-space-1: 4px;
+      --vt-space-2: 8px;
+      --vt-space-3: 12px;
+      --vt-space-4: 16px;
+      --vt-space-5: 24px;
+      --vt-space-6: 32px;
+      --vt-space-7: 48px;
+      --vt-space-8: 64px;
+      --vt-gutter: 24px;
+      --vt-paper: #f4efe6;
     }
 
     html, body, #root {
@@ -171,10 +181,118 @@ const PUBLIC_CSS = `
       cursor: pointer;
     }
 
-    /* CSS breakpoints so phone/tablet never keep a laptop flex row. */
+    /* 12-col public grid (layout-grid + 4pt scale). RN-web flex is overridden here. */
+    .vt-hero-grid,
+    .vt-how-grid,
+    .vt-product-grid,
+    .vt-pack-grid,
+    .vt-price-grid {
+      display: grid !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      column-gap: var(--vt-gutter) !important;
+      row-gap: var(--vt-space-6) !important;
+      align-items: center !important;
+      flex-direction: unset !important;
+    }
+    .vt-hero-copy { grid-column: 1 / span 6 !important; min-width: 0 !important; }
+    .vt-hero-visual { grid-column: 7 / span 6 !important; min-width: 0 !important; position: relative !important; }
+    .vt-how-scene { grid-column: 1 / span 5 !important; min-width: 0 !important; }
+    .vt-how-steps { grid-column: 6 / span 7 !important; min-width: 0 !important; }
+    .vt-product-grid > *:first-child { grid-column: 1 / span 6 !important; }
+    .vt-product-grid > *:last-child { grid-column: 7 / span 6 !important; }
+    .vt-pack-grid > *:first-child { grid-column: 1 / span 5 !important; }
+    .vt-pack-grid > *:last-child { grid-column: 6 / span 7 !important; }
+    .vt-price-grid > *:first-child { grid-column: 1 / span 7 !important; }
+    .vt-price-grid > *:last-child { grid-column: 8 / span 5 !important; }
+
+    .vt-hero-lockup {
+      display: grid !important;
+      grid-template-columns: 0.72em minmax(0, 1fr) !important;
+      column-gap: 0.28em !important;
+      align-items: start !important;
+      font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem) !important;
+      flex-direction: unset !important;
+    }
+    .vt-hero-mark {
+      width: 0.72em !important;
+      height: 0.72em !important;
+      margin-top: 0.12em !important; /* optical: Palatino cap-height, not bounding box */
+      flex-shrink: 0 !important;
+    }
+    .vt-hero-mark svg {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .vt-h1 {
+      font-size: 1em !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.034em !important;
+      overflow-wrap: break-word !important;
+      word-break: normal !important;
+      hyphens: none !important;
+      max-width: 8.6em !important;
+    }
+    .vt-lede {
+      max-width: 36ch !important;
+    }
+    .vt-h2 {
+      font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem) !important;
+      line-height: 1.18 !important;
+      letter-spacing: -0.028em !important;
+    }
+    .vt-statement {
+      font-size: clamp(1.4rem, 1rem + 1.8vw, 2.25rem) !important;
+      line-height: 1.22 !important;
+      max-width: 22ch !important;
+    }
+
+    .vt-how-steps,
+    .vt-beat-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: var(--vt-space-5) var(--vt-space-6) !important;
+    }
+    .vt-who-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: var(--vt-space-6) var(--vt-space-7) !important;
+      flex-direction: unset !important;
+    }
+    .vt-spec-list {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+    }
+
+    .vt-story-wash {
+      background:
+        radial-gradient(ellipse 62% 46% at 16% 0%, rgba(244, 239, 230, 0.09) 0%, transparent 58%),
+        radial-gradient(ellipse 48% 36% at 92% 10%, rgba(176, 148, 96, 0.08) 0%, transparent 56%),
+        radial-gradient(ellipse 70% 42% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, transparent 62%) !important;
+    }
+
+    @media (min-width: 1100px) {
+      :root { --vt-gutter: 32px; }
+      .vt-how-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
     @media (max-width: 1023px) {
-      .vt-split {
-        flex-direction: column !important;
+      :root { --vt-gutter: 20px; }
+      .vt-hero-copy,
+      .vt-hero-visual,
+      .vt-how-scene,
+      .vt-how-steps,
+      .vt-product-grid > *,
+      .vt-pack-grid > *,
+      .vt-price-grid > * {
+        grid-column: 1 / -1 !important;
+      }
+      .vt-hero-grid,
+      .vt-how-grid,
+      .vt-product-grid,
+      .vt-pack-grid,
+      .vt-price-grid {
         align-items: stretch !important;
       }
       .vt-stage-desk {
@@ -184,25 +302,14 @@ const PUBLIC_CSS = `
         bottom: auto !important;
         margin-top: 12px !important;
       }
-      .vt-h1 {
-        font-size: 40px !important;
-        line-height: 46px !important;
-        letter-spacing: -1px !important;
-      }
-      .vt-h2 {
-        font-size: 28px !important;
-        line-height: 34px !important;
-      }
-      .vt-statement {
-        font-size: 28px !important;
-        line-height: 36px !important;
-      }
-      .vt-who-cards {
-        flex-direction: column !important;
+      .vt-who-grid {
+        grid-template-columns: 1fr !important;
+        gap: var(--vt-space-5) !important;
       }
     }
 
     @media (max-width: 599px) {
+      :root { --vt-gutter: 16px; }
       .vt-nav {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -210,35 +317,28 @@ const PUBLIC_CSS = `
       .vt-nav-links {
         width: 100% !important;
         justify-content: space-between !important;
+        gap: 8px !important;
       }
-      .vt-h1 {
-        font-size: 30px !important;
-        line-height: 36px !important;
-        letter-spacing: -0.8px !important;
+      .vt-hero-lockup {
+        font-size: clamp(1.85rem, 8.2vw, 2.15rem) !important;
+        grid-template-columns: 0.68em minmax(0, 1fr) !important;
       }
-      .vt-h2 {
-        font-size: 24px !important;
-        line-height: 30px !important;
-      }
-      .vt-statement {
-        font-size: 22px !important;
-        line-height: 28px !important;
-      }
+      .vt-hero-mark { margin-top: 0.1em !important; }
       .vt-lede {
         font-size: 16px !important;
-        line-height: 24px !important;
+        line-height: 25px !important;
+        max-width: 42ch !important;
       }
-      .vt-tile {
-        width: 100% !important;
-        min-width: 0 !important;
-        flex-basis: 100% !important;
+      .vt-how-steps {
+        grid-template-columns: 1fr !important;
+        gap: var(--vt-space-5) !important;
       }
       .vt-price-figure {
         font-size: 48px !important;
         line-height: 52px !important;
       }
       .vt-section {
-        padding-top: 40px !important;
+        padding-top: 48px !important;
       }
     }
 
