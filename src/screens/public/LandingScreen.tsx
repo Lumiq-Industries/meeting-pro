@@ -123,7 +123,7 @@ export function LandingScreen() {
 
   return (
     <SiteChrome active="home">
-      <View {...webClass('vt-hero-grid')} style={[styles.hero, phone && styles.heroPhone]}>
+      <View {...webClass('vt-hero-grid')} style={[styles.hero, desktop && styles.split, phone && styles.heroPhone]}>
         <View {...webClass('vt-hero-copy')} style={styles.heroCopy}>
           <View {...webClass('vt-hero-lockup')} style={styles.heroLockup}>
             <View
@@ -201,7 +201,7 @@ export function LandingScreen() {
         <Text style={styles.bodyWide}>
           The client never leaves WhatsApp Business. You leave with a record.
         </Text>
-        <View {...webClass('vt-how-grid')} style={styles.howGrid}>
+        <View {...webClass('vt-how-grid')} style={[styles.howGrid, desktop && styles.split]}>
           <View {...webClass('vt-how-scene')} style={styles.sceneHold}>
             <FittedScene
               ratio={16 / 9}
@@ -214,9 +214,9 @@ export function LandingScreen() {
               )}
             />
           </View>
-          <View {...webClass('vt-how-steps')} style={styles.beatGrid}>
+          <View {...webClass('vt-how-steps')} style={[styles.beatGrid, desktop && styles.beatGridDesk]}>
             {STEPS.map((s) => (
-              <View key={s.title} {...webClass('vt-step')} style={styles.step}>
+              <View key={s.title} {...webClass('vt-step')} style={[styles.step, desktop && styles.stepDesk]}>
                 <IconWell>
                   <s.Icon size={20} color="#F4EFE6" label={s.title} />
                 </IconWell>
@@ -237,7 +237,7 @@ export function LandingScreen() {
         >
           A workspace on the number they already save.
         </Text>
-        <View {...webClass('vt-product-grid')} style={styles.productGrid}>
+        <View {...webClass('vt-product-grid')} style={[styles.productGrid, desktop && styles.split]}>
           <View style={styles.sceneHold}>
             <FittedScene
               ratio={3 / 2}
@@ -279,7 +279,7 @@ export function LandingScreen() {
         >
           For desks whose CRM is a chat list.
         </Text>
-        <View {...webClass('vt-who-grid')} style={styles.whoGrid}>
+        <View {...webClass('vt-who-grid')} style={[styles.whoGrid, desktop && styles.whoGridDesk]}>
           <View style={styles.whoCol}>
             <Text style={[styles.forTitle, phone && styles.forTitlePhone, DISPLAY]}>Property</Text>
             <Text style={styles.body}>
@@ -297,7 +297,10 @@ export function LandingScreen() {
         </View>
       </View>
 
-      <View {...webClass('vt-pack-grid vt-section')} style={[styles.section, phone && styles.sectionPhone]}>
+      <View
+        {...webClass('vt-pack-grid vt-section')}
+        style={[styles.section, desktop && styles.split, phone && styles.sectionPhone]}
+      >
         <View style={styles.heroCopy}>
           <Text
             accessibilityRole="header"
@@ -345,7 +348,7 @@ export function LandingScreen() {
         </View>
       </View>
 
-      <View {...webClass('vt-price-grid')} style={[styles.price, phone && styles.pricePhone]}>
+      <View {...webClass('vt-price-grid')} style={[styles.price, desktop && styles.split, phone && styles.pricePhone]}>
         <View style={styles.heroCopy}>
           <View style={styles.priceFigureRow}>
             <Text
@@ -373,6 +376,11 @@ export function LandingScreen() {
 }
 
 const styles = StyleSheet.create({
+  split: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 36,
+  },
   hero: {
     gap: 32,
     paddingTop: 12,
@@ -391,7 +399,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   heroMark: {
-    marginTop: 6,
+    marginTop: 10,
     flexShrink: 0,
   },
   heroVisual: {
@@ -407,6 +415,7 @@ const styles = StyleSheet.create({
     lineHeight: 56,
     flex: 1,
     minWidth: 0,
+    maxWidth: 420,
   },
   h1Tablet: { fontSize: 40, lineHeight: 44, letterSpacing: -1.1 },
   h1Phone: { fontSize: 32, lineHeight: 36, letterSpacing: -0.9 },
@@ -424,7 +433,7 @@ const styles = StyleSheet.create({
     color: 'rgba(244,239,230,0.78)',
     fontSize: 18,
     lineHeight: 28,
-    maxWidth: 460,
+    maxWidth: 520,
     fontWeight: '400',
   },
   ledePhone: { fontSize: 16, lineHeight: 25 },
@@ -513,12 +522,14 @@ const styles = StyleSheet.create({
   },
   sectionPhone: { paddingTop: 48 },
   howGrid: { gap: 28, marginTop: 8 },
-  sceneHold: { minWidth: 0 },
-  beatGrid: { gap: 20, minWidth: 0 },
+  sceneHold: { flex: 1, minWidth: 0 },
+  beatGrid: { gap: 20, minWidth: 0, flex: 1 },
+  beatGridDesk: { flexDirection: 'row', flexWrap: 'wrap' },
   step: { gap: 8, minWidth: 0 },
+  stepDesk: { width: '47%', flexGrow: 1 },
   whyTitle: { color: palette.text, fontSize: 17, fontWeight: '600', lineHeight: 22, letterSpacing: -0.2 },
   productGrid: { gap: 28, marginTop: 8 },
-  productCopy: { gap: 8, minWidth: 0 },
+  productCopy: { flex: 1, gap: 8, minWidth: 0 },
   specList: { gap: 0 },
   specRow: {
     flexDirection: 'row',
@@ -531,6 +542,7 @@ const styles = StyleSheet.create({
   specCopy: { flex: 1, gap: 4, minWidth: 0 },
   helpTitle: { color: palette.text, fontSize: 16, fontWeight: '600' },
   whoGrid: { gap: 24, marginTop: 16 },
+  whoGridDesk: { flexDirection: 'row', alignItems: 'flex-start' },
   whoCol: { gap: 8, minWidth: 0, flex: 1 },
   forTitle: { color: palette.text, fontSize: 26, fontWeight: '500', letterSpacing: -0.5, lineHeight: 30 },
   forTitlePhone: { fontSize: 22, lineHeight: 26 },

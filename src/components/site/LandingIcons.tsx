@@ -65,8 +65,8 @@ export function HeroVoiceMark({ size = 48 }: { size?: number }) {
       accessibilityRole="image"
       accessibilityLabel="Meeting Pro"
     >
-      <Rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13" fill="#0B0D12" />
-      <Rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13" stroke="rgba(255,255,255,0.16)" />
+      <Rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13" fill="#17150f" />
+      <Rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13" stroke="rgba(244,239,230,0.22)" />
       <Path d="M8 9.5h32" stroke="rgba(255,255,255,0.1)" strokeWidth={1} />
       <Path
         d="M11 24.5c1.4-2.2 2.5-6.8 3.4-6.8s2.2 8.6 3.6 8.6 2.4-11.6 4-11.6 2.6 18.2 4.2 18.2 2.5-14.8 3.9-14.8 2.2 8.2 3.5 8.2 2.1-5.2 3.4-5.2"

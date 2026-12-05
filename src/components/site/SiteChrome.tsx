@@ -1,6 +1,6 @@
 import React, { ReactNode, useEffect } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { MeetingProMark } from '../MeetingProMark';
+import { HeroVoiceMark } from './LandingIcons';
 import { SiteLink } from './SiteLink';
 import { SiteCta } from './SiteCta';
 import { COLORS, FONT, SPACING, BRAND } from '../../constants/theme';
@@ -139,7 +139,7 @@ export function SiteChrome({ children, active }: Props) {
               onPress={() => openSitePath('/')}
               style={styles.brand}
             >
-              <MeetingProMark size={phone ? 30 : 36} framed />
+              <HeroVoiceMark size={phone ? 30 : 36} />
               <View>
                 <Text
                   style={[

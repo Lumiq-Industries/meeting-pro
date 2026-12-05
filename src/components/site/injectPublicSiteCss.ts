@@ -233,7 +233,7 @@ const PUBLIC_CSS = `
       max-width: 8.6em !important;
     }
     .vt-lede {
-      max-width: 36ch !important;
+      max-width: 46ch !important;
     }
     .vt-h2 {
       font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem) !important;
@@ -270,10 +270,19 @@ const PUBLIC_CSS = `
         radial-gradient(ellipse 70% 42% at 50% 100%, rgba(255, 255, 255, 0.04) 0%, transparent 62%) !important;
     }
 
-    @media (min-width: 1100px) {
+    @media (min-width: 1024px) {
       :root { --vt-gutter: 32px; }
-      .vt-how-steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      .vt-hero-grid,
+      .vt-how-grid,
+      .vt-product-grid,
+      .vt-pack-grid,
+      .vt-price-grid {
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+      .vt-who-grid {
+        flex-direction: row !important;
+        align-items: flex-start !important;
       }
     }
 
